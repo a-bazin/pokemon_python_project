@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Recherche de type Pokémon</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <h1>Recherche de type Pokémon</h1>
+  </header>
+
+  <main class="container">
+    <form method="POST" class="search">
+      <input type="text" name="pokemon" placeholder="Entrez un Pokémon (ex: bulbasaur)" required />
+      <button type="submit">Rechercher</button>
+    </form>
+
+    {% if main %}
+      <section class="card main-card">
+        <div class="main-left">
+          <img class="main-img" src="{{ main.image }}" alt="{{ main.name }}" width="220" height="220" loading="lazy" />
+        </div>
+        <div class="main-right">
+          <h2>{{ main.name|capitalize }}</h2>
+          <div class="badges">
+            {% for t in main.types %}
+              <span class="badge type-{{ t }}">{{ t|capitalize }}</span>
+            {% endfor %}
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h3>Autres Pokémon du/des type(s)</h3>
+        <hr />
+        {% for t, items in by_type.items() %}
+          <details class="type-block" open>
+            <summary>
+              Type <strong>{{ t|capitalize }}</strong>
+              <span class="count">({{ items|length }})</span>
+            </summary>
+            <div class="pk-grid">
+              {% for p in items %}
+                <div class="pk-item">
+                  <img src="{{ p.image }}" alt="{{ p.name }}" loading="lazy" width="72" height="72" />
+                  <span class="pk-name">{{ p.name }}</span>
+                </div>
+              {% endfor %}
+            </div>
+          </details>
+        {% endfor %}
+      </section>
+    {% elif error %}
+      <p class="error">{{ error_msg or "Pokémon introuvable." }}</p>
+    {% endif %}
+  </main>
+
+  <footer class="site-footer">
+    <small>Propulsé par PokéAPI • Démo Flask</small>
+  </footer>
+</body>
+</html>
